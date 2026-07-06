@@ -1,0 +1,12 @@
+version: "3.9"
+services:
+  webhook_receiver:
+    build: ./webhook_receiver
+    ports:
+      - "5001:5001"
+  triage_service:
+    build: ./triage_service
+    ports:
+      - "5000:5000"
+    depends_on:
+      - webhook_receiver
